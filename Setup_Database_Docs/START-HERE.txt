@@ -1,0 +1,58 @@
+SpawnPoint – Duo Finder (CSE 3422 Software Engineering Lab, UIU)
+================================================================
+
+What's in this folder
+  client\     React website (client\dist is already built)
+  server\     Node.js + Express server, Socket.IO chat
+  database\   schema.sql (tables), seed.sql (demo players), migrations\
+  docs\       Proposal deck and module guide
+  README.md   How everything works: tables, API, events, folders
+
+You need (one time)
+  1. Node.js, LTS version, from nodejs.org
+  2. XAMPP from apachefriends.org (gives you MySQL and phpMyAdmin)
+  After installing, close and reopen any Command Prompt windows.
+
+Set up the database (one time)
+  1. Open the XAMPP Control Panel and press Start next to Apache and MySQL.
+     Both rows must turn green. Keep MySQL running whenever you use the site.
+  2. Open http://localhost/phpmyadmin
+  3. Click Import, choose database\schema.sql, press Import (or Go).
+  4. Click "spawnpoint" on the left, click Import, choose database\seed.sql, press Import.
+
+Settings
+  server\.env is set for XAMPP: DB_USER=root and an empty DB_PASSWORD.
+  If your MySQL root user has a password, put it after DB_PASSWORD=.
+  The server only reads .env when it starts, so restart it after any change.
+
+Install and start
+  1. Open this folder in File Explorer, click the address bar, type cmd, press Enter.
+  2. npm run setup      (first time only, takes a few minutes)
+  3. npm start          (leave this window open)
+  4. Open http://localhost:4000 and sign in:
+       user1@gmail.com / user1
+       user2@gmail.com / user2
+     Or press "Create an account" to sign up, or "Continue with Google (Demo)".
+     Each browser tab is a separate player, so use two tabs to test a duo and chat.
+
+  Always open http://localhost:4000 – not localhost/...index.html, which shows a white screen.
+
+Stop / restart the server
+  Click the server window, press Ctrl + C (type Y if asked), then run npm start again.
+
+Working on the code
+  Run "npm run dev:server" and "npm run dev:client" in two windows and open
+  http://localhost:5173 – changes show up straight away.
+  When you're done, "npm run setup" rebuilds the site that port 4000 serves.
+
+If something goes wrong (read the red text in the server window)
+  ECONNREFUSED ... 3306              MySQL isn't running: Start it in XAMPP.
+                                     If the XAMPP Port(s) column shows another number, set DB_PORT to it.
+  Access denied for user ...         DB_USER / DB_PASSWORD in server\.env are wrong. Fix, then restart.
+  Unknown database 'spawnpoint'      Import database\schema.sql in phpMyAdmin.
+  'npm' / 'node' is not recognized   Install Node.js, then open a new Command Prompt.
+  The '<' operator is reserved       That's PowerShell. Use phpMyAdmin Import, or type cmd first.
+
+Before putting it online
+  Set DEV_LOGIN=false, change the two test passwords, set a new long random JWT_SECRET in server\.env,
+  and add a Google client ID (see README.md, section 2).
